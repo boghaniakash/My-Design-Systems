@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design System — reference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================================
+   DESIGN TOKENS  —  copy this :root block into any app to adopt the system.
+   Swap --accent (and --accent-deep / --accent-soft) to re-brand instantly.
+   ========================================================================== */
+:root {
+  /* neutrals — warm "paper", not cold gray */
+  --bg: #faf9f5;  --surface: #ffffff;  --surface-2: #f3f1ec;  --surface-3: #eceae3;
+  /* ink (text) */
+  --ink: #0a0a0a;  --ink-2: #525252;  --ink-3: #a3a3a3;  --ink-4: #e5e3dd;
+  /* translucent hairlines (work on any surface) */
+  --hairline: rgba(10,10,10,0.08);  --hairline-2: rgba(10,10,10,0.16);
+  /* semantic */
+  --success: #15803d;  --warning: #b45309;  --danger: #b91c1c;  --info: #1d4ed8;
+  /* accent (brand) */
+  --accent: #ff5c2c;  --accent-soft: rgba(255,92,44,0.12);  --accent-deep: #cc4922;  --on-accent: #ffffff;
+
+  /* radius */
+  --r-sm: 6px;  --r-md: 10px;  --r-lg: 14px;  --r-xl: 20px;  --r-pill: 9999px;
+  /* elevation */
+  --shadow-card: 0 1px 3px rgba(10,10,10,0.04), 0 12px 36px rgba(10,10,10,0.10);
+  --shadow-pop: 0 20px 50px rgba(0,0,0,0.28);
+  /* liquid glass */
+  --glass-blur: blur(28px) saturate(180%);
+  --glass-fill: linear-gradient(180deg, rgba(255,255,255,0.82), rgba(255,255,255,0.62));
+  --glass-border: 0.5px solid rgba(10,10,10,0.06);
+  --glass-highlight: 0 1px 0 rgba(255,255,255,0.85) inset, 0 12px 36px rgba(10,10,10,0.10);
+
+  /* type */
+  --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  /* spacing step = 4px */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px;
+}
+body.dark {
+  --bg: #0a0a0a;  --surface: #141414;  --surface-2: #1c1c1c;  --surface-3: #262626;
+  --ink: #fafaf7;  --ink-2: #a3a3a3;  --ink-3: #525252;  --ink-4: #2c2c2c;
+  --hairline: rgba(255,255,255,0.08);  --hairline-2: rgba(255,255,255,0.14);
+  --success: #34d399;  --warning: #fbbf24;  --danger: #f87171;  --info: #60a5fa;
+  --accent-soft: rgba(255,92,44,0.16);
+  --shadow-card: 0 12px 36px rgba(0,0,0,0.45);
+  --glass-fill: linear-gradient(180deg, rgba(40,40,42,0.78), rgba(28,28,30,0.62));
+  --glass-border: 0.5px solid rgba(255,255,255,0.14);
+  --glass-highlight: 0 1px 0 rgba(255,255,255,0.07) inset, 0 12px 36px rgba(0,0,0,0.45);
+}
+
+/* ============================================================================
+   PAGE CHROME
+   ========================================================================== */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-sans);
+       -webkit-font-smoothing: antialiased; transition: background .25s, color .25s; }
+
+.topbar { position: sticky; top: 0; z-index: 50; display: flex; align-items: center;
+  justify-content: space-between; padding: 16px 40px;
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  background: color-mix(in srgb, var(--bg) 78%, transparent); border-bottom: var(--glass-border); }
+.topbar .brand { display: flex; align-items: center; gap: 12px; }
+.logo { width: 30px; height: 30px; border-radius: 8px; background: var(--accent); color: var(--on-accent);
+  display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; }
+.topbar h1 { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; margin: 0; }
+.topbar .sub { font-size: 12px; color: var(--ink-3); font-family: var(--font-mono); }
+.toggle { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px;
+  border-radius: var(--r-pill); border: 1px solid var(--hairline-2); background: var(--surface);
+  color: var(--ink); font-family: var(--font-sans); font-size: 13px; font-weight: 600; cursor: pointer; }
+
+main { max-width: 1080px; margin: 0 auto; padding: 0 40px 120px; }
+
+.hero { padding: 72px 0 40px; }
+.hero .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+.hero h2 { font-size: 56px; font-weight: 700; letter-spacing: -0.035em; line-height: 1.02; margin: 14px 0 0;
+  text-wrap: balance; }
+.hero p { font-size: 18px; line-height: 1.5; color: var(--ink-2); max-width: 620px; margin: 18px 0 0; font-weight: 500; }
+
+section { padding: 40px 0; border-top: 1px solid var(--hairline); }
+.sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 28px; }
+.sec-head .n { font-family: var(--font-mono); font-size: 13px; color: var(--ink-3); }
+.sec-head h3 { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; margin: 0; }
+.sec-head .d { font-size: 14px; color: var(--ink-2); margin-left: auto; max-width: 380px; text-align: right; }
+.subhead { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--ink-3); margin: 0 0 16px; }
+.block { margin-bottom: 40px; }
+
+/* swatches */
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+.sw { border: 1px solid var(--hairline); border-radius: var(--r-md); overflow: hidden; background: var(--surface); }
+.sw .chip { height: 76px; }
+.sw .meta { padding: 10px 12px; }
+.sw .nm { font-size: 13px; font-weight: 600; }
+.sw .hex { font-family: var(--font-mono); font-size: 11px; color: var(--ink-3); margin-top: 2px; }
+.sw .var { font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-3); margin-top: 1px; }
+
+/* type specimens */
+.type-row { display: flex; align-items: baseline; gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--hairline); }
+.type-row:last-child { border-bottom: none; }
+.type-row .spec { flex: 1; min-width: 0; color: var(--ink); }
+.type-row .info { font-family: var(--font-mono); font-size: 11px; color: var(--ink-3); text-align: right;
+  white-space: nowrap; line-height: 1.6; }
+.d-xl { font: 700 44px/1.04 var(--font-sans); letter-spacing: -0.035em; }
+.d-l  { font: 700 32px/1.05 var(--font-sans); letter-spacing: -0.03em; }
+.d-m  { font: 700 24px/1.1 var(--font-sans);  letter-spacing: -0.025em; }
+.t-title { font: 600 18px/1.25 var(--font-sans); letter-spacing: -0.015em; }
+.t-body  { font: 500 15px/1.45 var(--font-sans); letter-spacing: -0.005em; }
+.t-meta  { font: 500 13px/1.4 var(--font-sans); }
+.t-micro { font: 600 11px/1.3 var(--font-sans); letter-spacing: 0.06em; text-transform: uppercase; }
+.t-mono  { font: 500 13px/1.4 var(--font-mono); }
+
+/* spacing + radius */
+.scale { display: flex; align-items: flex-end; gap: 18px; }
+.scale .col { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.scale .bar { background: var(--accent); border-radius: 3px; width: 100%; }
+.scale .col .lab { font-family: var(--font-mono); font-size: 11px; color: var(--ink-3); }
+.radii { display: flex; gap: 18px; align-items: flex-end; flex-wrap: wrap; }
+.radii .col { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.radii .box { width: 80px; height: 56px; background: var(--surface-2); border: 1px solid var(--hairline); }
+
+/* components */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.panel { background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--r-lg);
+  box-shadow: var(--shadow-card); padding: 24px; }
+.row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.row + .row { margin-top: 14px; }
+
+.btn { height: 44px; padding: 0 18px; border-radius: var(--r-md); border: none; font-family: var(--font-sans);
+  font-size: 15px; font-weight: 600; letter-spacing: -0.005em; display: inline-flex; align-items: center;
+  justify-content: center; gap: 8px; cursor: pointer; white-space: nowrap; transition: filter .15s, background .15s; }
+.btn:hover { filter: brightness(0.96); }
+.btn.primary { background: var(--accent); color: var(--on-accent); }
+.btn.secondary { background: var(--surface); color: var(--ink); border: 1px solid var(--hairline-2); }
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn.sm { height: 32px; padding: 0 12px; font-size: 13px; }
+.btn.lg { height: 52px; padding: 0 22px; font-size: 16px; border-radius: var(--r-lg); }
+.btn.disabled { background: var(--surface-2); color: var(--ink-3); cursor: not-allowed; }
+
+.tag-dot { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; }
+.tag-dot .dot { width: 7px; height: 7px; border-radius: 4px; }
+.tag-filled { display: inline-flex; align-items: center; padding: 3px 8px; border-radius: var(--r-sm);
+  font-size: 11px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; }
+
+.field { height: 48px; border-radius: var(--r-md); border: 1px solid var(--hairline-2); background: var(--surface);
+  display: flex; align-items: center; padding: 0 14px; gap: 10px; color: var(--ink); font-size: 15px; font-weight: 500; }
+.field.focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.field .ph { color: var(--ink-3); }
+
+.seg { display: inline-flex; background: var(--surface-2); border-radius: var(--r-pill); padding: 3px; gap: 2px; }
+.seg button { border: none; background: none; font-family: var(--font-sans); font-size: 13px; font-weight: 600;
+  color: var(--ink-2); padding: 7px 16px; border-radius: var(--r-pill); cursor: pointer; }
+.seg button.on { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-card); }
+
+.listrow { display: flex; align-items: center; gap: 14px; padding: 14px 4px; border-bottom: 1px solid var(--hairline); }
+.listrow:last-child { border-bottom: none; }
+.listrow .ic { width: 30px; height: 30px; border-radius: 15px; flex-shrink: 0; display: flex;
+  align-items: center; justify-content: center; }
+.listrow .nm { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+.listrow .sub { font-size: 13px; color: var(--ink-2); margin-top: 1px; }
+.listrow .tm { margin-left: auto; font-family: var(--font-mono); font-size: 12px; color: var(--ink-3); }
+
+/* glass demo */
+.glass-stage { position: relative; height: 200px; border-radius: var(--r-lg); overflow: hidden;
+  background: linear-gradient(130deg, #ff5c2c, #2c3eff); display: flex; align-items: center; justify-content: center; }
+.glass-card { width: 78%; padding: 20px; border-radius: var(--r-lg);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  background: var(--glass-fill); border: var(--glass-border); box-shadow: var(--glass-highlight); }
+
+/* principles */
+.princ { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+.princ .p h4 { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 6px; }
+.princ .p p { font-size: 14px; line-height: 1.55; color: var(--ink-2); margin: 0; }
+
+/* token reference */
+.tokens { background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--r-lg); overflow: hidden; }
+.tokens .trow { display: grid; grid-template-columns: 220px 1fr; gap: 16px; padding: 11px 18px;
+  border-bottom: 1px solid var(--hairline); align-items: center; }
+.tokens .trow:last-child { border-bottom: none; }
+.tokens .k { font-family: var(--font-mono); font-size: 12px; color: var(--ink); }
+.tokens .v { font-family: var(--font-mono); font-size: 12px; color: var(--ink-2); display: flex; align-items: center; gap: 10px; }
+.tokens .v .sw2 { width: 16px; height: 16px; border-radius: 4px; border: 1px solid var(--hairline); }
+
+.foot { padding-top: 40px; border-top: 1px solid var(--hairline); color: var(--ink-3); font-size: 13px; }
+@media (max-width: 720px) { main, .topbar { padding-left: 20px; padding-right: 20px; } .grid2, .princ { grid-template-columns: 1fr; } .hero h2 { font-size: 40px; } }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand">
+    <div class="logo">F</div>
+    <div>
+      <h1>Design System</h1>
+      <div class="sub">v1 · reusable reference</div>
+    </div>
+  </div>
+  <button class="toggle" id="themeBtn">
+    <svg id="themeIco" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    <span id="themeLbl">Dark</span>
+  </button>
+</div>
+
+<main>
+  <div class="hero">
+    <div class="eyebrow">Foundations &amp; components</div>
+    <h2>A calm, professional UI system.</h2>
+    <p>A warm-paper neutral base, one decisive accent, Manrope + JetBrains Mono, and a soft "liquid glass" surface. Copy the token block at the top of this file into any project — swap <b>--accent</b> to re-brand — and build with the components below.</p>
+  </div>
+
+  <!-- COLOR -->
+  <section id="color">
+    <div class="sec-head"><span class="n">01</span><h3>Color</h3>
+      <span class="d">Warm paper neutrals + a single coral accent. Every color has a dark-mode value; hairlines are translucent so one token works on any surface.</span></div>
+
+    <div class="block">
+      <p class="subhead">Neutrals · Light</p>
+      <div class="swatches">
+        <div class="sw"><div class="chip" style="background:#faf9f5;border-bottom:1px solid var(--hairline)"></div><div class="meta"><div class="nm">bg</div><div class="hex">#faf9f5</div><div class="var">--bg</div></div></div>
+        <div class="sw"><div class="chip" style="background:#ffffff;border-bottom:1px solid var(--hairline)"></div><div class="meta"><div class="nm">surface</div><div class="hex">#ffffff</div><div class="var">--surface</div></div></div>
+        <div class="sw"><div class="chip" style="background:#f3f1ec"></div><div class="meta"><div class="nm">surface-2</div><div class="hex">#f3f1ec</div><div class="var">--surface-2</div></div></div>
+        <div class="sw"><div class="chip" style="background:#eceae3"></div><div class="meta"><div class="nm">surface-3</div><div class="hex">#eceae3</div><div class="var">--surface-3</div></div></div>
+        <div class="sw"><div class="chip" style="background:#0a0a0a"></div><div class="meta"><div class="nm">ink</div><div class="hex">#0a0a0a</div><div class="var">--ink</div></div></div>
+        <div class="sw"><div class="chip" style="background:#525252"></div><div class="meta"><div class="nm">ink-2</div><div class="hex">#525252</div><div class="var">--ink-2</div></div></div>
+        <div class="sw"><div class="chip" style="background:#a3a3a3"></div><div class="meta"><div class="nm">ink-3</div><div class="hex">#a3a3a3</div><div class="var">--ink-3</div></div></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <p class="subhead">Neutrals · Dark</p>
+      <div class="swatches">
+        <div class="sw"><div class="chip" style="background:#0a0a0a"></div><div class="meta"><div class="nm">bg</div><div class="hex">#0a0a0a</div><div class="var">--bg</div></div></div>
+        <div class="sw"><div class="chip" style="background:#141414"></div><div class="meta"><div class="nm">surface</div><div class="hex">#141414</div><div class="var">--surface</div></div></div>
+        <div class="sw"><div class="chip" style="background:#1c1c1c"></div><div class="meta"><div class="nm">surface-2</div><div class="hex">#1c1c1c</div><div class="var">--surface-2</div></div></div>
+        <div class="sw"><div class="chip" style="background:#262626"></div><div class="meta"><div class="nm">surface-3</div><div class="hex">#262626</div><div class="var">--surface-3</div></div></div>
+        <div class="sw"><div class="chip" style="background:#fafaf7"></div><div class="meta"><div class="nm">ink</div><div class="hex">#fafaf7</div><div class="var">--ink</div></div></div>
+        <div class="sw"><div class="chip" style="background:#a3a3a3"></div><div class="meta"><div class="nm">ink-2</div><div class="hex">#a3a3a3</div><div class="var">--ink-2</div></div></div>
+        <div class="sw"><div class="chip" style="background:#525252"></div><div class="meta"><div class="nm">ink-3</div><div class="hex">#525252</div><div class="var">--ink-3</div></div></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <p class="subhead">Accent &amp; alternates</p>
+      <div class="swatches">
+        <div class="sw"><div class="chip" style="background:#ff5c2c"></div><div class="meta"><div class="nm">coral · default</div><div class="hex">#ff5c2c</div><div class="var">--accent</div></div></div>
+        <div class="sw"><div class="chip" style="background:rgba(255,92,44,0.12)"></div><div class="meta"><div class="nm">accent-soft</div><div class="hex">12% coral</div><div class="var">--accent-soft</div></div></div>
+        <div class="sw"><div class="chip" style="background:#cc4922"></div><div class="meta"><div class="nm">accent-deep · press</div><div class="hex">#cc4922</div><div class="var">--accent-deep</div></div></div>
+        <div class="sw"><div class="chip" style="background:#1f8a5b"></div><div class="meta"><div class="nm">forest</div><div class="hex">#1f8a5b</div><div class="var">alt</div></div></div>
+        <div class="sw"><div class="chip" style="background:#2c3eff"></div><div class="meta"><div class="nm">ultramarine</div><div class="hex">#2c3eff</div><div class="var">alt</div></div></div>
+        <div class="sw"><div class="chip" style="background:#0a0a0a"></div><div class="meta"><div class="nm">ink</div><div class="hex">#0a0a0a</div><div class="var">alt</div></div></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <p class="subhead">Semantic</p>
+      <div class="swatches">
+        <div class="sw"><div class="chip" style="background:#15803d"></div><div class="meta"><div class="nm">success</div><div class="hex">#15803d</div><div class="var">--success</div></div></div>
+        <div class="sw"><div class="chip" style="background:#b45309"></div><div class="meta"><div class="nm">warning</div><div class="hex">#b45309</div><div class="var">--warning</div></div></div>
+        <div class="sw"><div class="chip" style="background:#b91c1c"></div><div class="meta"><div class="nm">danger</div><div class="hex">#b91c1c</div><div class="var">--danger</div></div></div>
+        <div class="sw"><div class="chip" style="background:#1d4ed8"></div><div class="meta"><div class="nm">info</div><div class="hex">#1d4ed8</div><div class="var">--info</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TYPE -->
+  <section id="type">
+    <div class="sec-head"><span class="n">02</span><h3>Typography</h3>
+      <span class="d">Manrope for everything visible (700 display, tight negative tracking); JetBrains Mono for numbers, codes &amp; timestamps.</span></div>
+    <div class="block">
+      <div class="type-row"><div class="spec d-xl">Fax without the machine.</div><div class="info">display-xl<br>44 / 700 / -0.035em</div></div>
+      <div class="type-row"><div class="spec d-l">Pick your number</div><div class="info">display-l<br>32 / 700 / -0.03em</div></div>
+      <div class="type-row"><div class="spec d-m">You're set up</div><div class="info">display-m<br>24 / 700 / -0.025em</div></div>
+      <div class="type-row"><div class="spec t-title">Bay Area Medical Group</div><div class="info">title<br>18 / 600 / -0.015em</div></div>
+      <div class="type-row"><div class="spec t-body">A real fax number on your iPhone — send and receive from anywhere.</div><div class="info">body<br>15 / 500 / -0.005em</div></div>
+      <div class="type-row"><div class="spec t-meta">Received · 3 pages · Today 2:32 PM</div><div class="info">meta<br>13 / 500</div></div>
+      <div class="type-row"><div class="spec t-micro">Receiving on</div><div class="info">micro<br>11 / 600 / 0.06em · caps</div></div>
+      <div class="type-row"><div class="spec t-mono">+1 (415) 555-0142</div><div class="info">mono<br>JetBrains Mono</div></div>
+    </div>
+  </section>
+
+  <!-- SPACE + RADIUS -->
+  <section id="space">
+    <div class="sec-head"><span class="n">03</span><h3>Spacing &amp; radius</h3>
+      <span class="d">A 4px base step; 20px is the default screen gutter. Five radii — buttons md/lg, cards lg, sheets xl.</span></div>
+    <div class="grid2">
+      <div class="block">
+        <p class="subhead">Spacing scale · 4px base</p>
+        <div class="scale" style="height:80px">
+          <div class="col"><div class="bar" style="height:4px"></div><div class="lab">4</div></div>
+          <div class="col"><div class="bar" style="height:8px"></div><div class="lab">8</div></div>
+          <div class="col"><div class="bar" style="height:12px"></div><div class="lab">12</div></div>
+          <div class="col"><div class="bar" style="height:16px"></div><div class="lab">16</div></div>
+          <div class="col"><div class="bar" style="height:20px"></div><div class="lab">20</div></div>
+          <div class="col"><div class="bar" style="height:24px"></div><div class="lab">24</div></div>
+          <div class="col"><div class="bar" style="height:32px"></div><div class="lab">32</div></div>
+          <div class="col"><div class="bar" style="height:40px"></div><div class="lab">40</div></div>
+        </div>
+      </div>
+      <div class="block">
+        <p class="subhead">Corner radius</p>
+        <div class="radii">
+          <div class="col"><div class="box" style="border-radius:6px"></div><div class="lab" style="font-family:var(--font-mono);font-size:11px;color:var(--ink-3)">sm · 6</div></div>
+          <div class="col"><div class="box" style="border-radius:10px"></div><div class="lab" style="font-family:var(--font-mono);font-size:11px;color:var(--ink-3)">md · 10</div></div>
+          <div class="col"><div class="box" style="border-radius:14px"></div><div class="lab" style="font-family:var(--font-mono);font-size:11px;color:var(--ink-3)">lg · 14</div></div>
+          <div class="col"><div class="box" style="border-radius:20px"></div><div class="lab" style="font-family:var(--font-mono);font-size:11px;color:var(--ink-3)">xl · 20</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SURFACES -->
+  <section id="surfaces">
+    <div class="sec-head"><span class="n">04</span><h3>Surfaces &amp; elevation</h3>
+      <span class="d">Cards are white with a 1px translucent hairline and a soft, wide shadow. "Liquid glass" is the signature floating surface.</span></div>
+    <div class="grid2">
+      <div class="block">
+        <p class="subhead">Card</p>
+        <div class="panel">
+          <div class="t-micro" style="color:var(--ink-3);margin-bottom:8px">Your number</div>
+          <div style="font-family:var(--font-mono);font-size:22px;font-weight:500">+1 (415) 555-0142</div>
+          <div style="height:1px;background:var(--hairline);margin:16px 0"></div>
+          <div class="row">
+            <span class="tag-dot" style="color:var(--success)"><span class="dot" style="background:var(--success)"></span>Receiving on</span>
+            <span class="tag-dot" style="color:var(--accent)"><span class="dot" style="background:var(--accent)"></span>Ready to send</span>
+          </div>
+        </div>
+      </div>
+      <div class="block">
+        <p class="subhead">Liquid glass</p>
+        <div class="glass-stage">
+          <div class="glass-card">
+            <div class="t-micro" style="color:var(--ink-2);margin-bottom:6px">Liquid glass</div>
+            <div class="t-title" style="color:var(--ink)">Translucent surface</div>
+            <div class="t-body" style="color:var(--ink-2);margin-top:4px">blur(28px) · saturate(180%) · inset highlight</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPONENTS -->
+  <section id="components">
+    <div class="sec-head"><span class="n">05</span><h3>Components</h3>
+      <span class="d">Built entirely from the tokens, so they theme automatically and re-brand with one variable.</span></div>
+
+    <div class="block">
+      <p class="subhead">Buttons</p>
+      <div class="panel">
+        <div class="row">
+          <button class="btn primary">Subscribe · $9.99/mo</button>
+          <button class="btn secondary">Manage plan</button>
+          <button class="btn ghost">Skip</button>
+        </div>
+        <div class="row">
+          <button class="btn primary sm">Small</button>
+          <button class="btn primary">Medium</button>
+          <button class="btn primary lg">Large CTA</button>
+          <button class="btn disabled">Disabled</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="block">
+        <p class="subhead">Tags</p>
+        <div class="panel">
+          <div class="row">
+            <span class="tag-dot" style="color:var(--success)"><span class="dot" style="background:var(--success)"></span>Received</span>
+            <span class="tag-dot" style="color:var(--warning)"><span class="dot" style="background:var(--warning)"></span>Sending</span>
+            <span class="tag-dot" style="color:var(--danger)"><span class="dot" style="background:var(--danger)"></span>Failed</span>
+          </div>
+          <div class="row">
+            <span class="tag-filled" style="color:var(--success);background:color-mix(in srgb,var(--success) 12%,transparent)">Ready</span>
+            <span class="tag-filled" style="color:var(--warning);background:color-mix(in srgb,var(--warning) 12%,transparent)">Preview</span>
+            <span class="tag-filled" style="color:var(--info);background:color-mix(in srgb,var(--info) 12%,transparent)">New</span>
+          </div>
+        </div>
+      </div>
+      <div class="block">
+        <p class="subhead">Inputs &amp; controls</p>
+        <div class="panel">
+          <div class="field focus"><span style="font-family:var(--font-mono)">+1 (415) 555-0142</span></div>
+          <div style="height:12px"></div>
+          <div class="row" style="justify-content:space-between">
+            <div class="seg">
+              <button class="on">All</button>
+              <button>Unread</button>
+            </div>
+            <div class="field" style="width:auto;flex:1;margin-left:12px"><span class="ph">Search faxes…</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <p class="subhead">List rows</p>
+      <div class="panel" style="padding:8px 24px">
+        <div class="listrow">
+          <div class="ic" style="background:color-mix(in srgb,var(--success) 12%,transparent);color:var(--success)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7 7 17M7 9v8h8"/></svg></div>
+          <div><div class="nm">Bay Area Medical Group</div><div class="sub">Lab results — patient referral</div></div>
+          <div class="tm">2:32 PM</div>
+        </div>
+        <div class="listrow">
+          <div class="ic" style="background:var(--accent-soft);color:var(--accent)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></div>
+          <div><div class="nm">Sequoia Law LLP</div><div class="sub">Signed retainer agreement</div></div>
+          <div class="tm">9:15 AM</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRINCIPLES -->
+  <section id="principles">
+    <div class="sec-head"><span class="n">06</span><h3>Principles</h3>
+      <span class="d">The rules that keep new screens on-brand.</span></div>
+    <div class="princ">
+      <div class="p"><h4>Voice</h4><p>Plain, second-person, benefit-first. Punchy display headlines that often end in a period. UPPERCASE micro-labels for eyebrows. No emoji, no hype.</p></div>
+      <div class="p"><h4>One accent</h4><p>Coral marks the single primary action, the active state, and unread. Everything else is neutral. Restraint is the look — don't spread the accent thin.</p></div>
+      <div class="p"><h4>Motion</h4><p>Calm and quick: opacity fades + short upward slides on an ease-out curve, often staggered. No bounce. Spinners only for real async. Always respect reduced-motion.</p></div>
+      <div class="p"><h4>Iconography</h4><p>Thin-stroke (~2px) rounded line icons on a 24px grid; outline-only, fill reserved for status dots. Directional arrows are the core motif. No icon font, no emoji.</p></div>
+      <div class="p"><h4>Numbers in mono</h4><p>Any number, code, area code, or timestamp is set in JetBrains Mono with tabular figures — it signals precision and aligns in lists.</p></div>
+      <div class="p"><h4>Translucent hairlines</h4><p>Dividers and card borders use translucent black/white, never a solid gray — so a single token reads correctly on any surface, light or dark.</p></div>
+    </div>
+  </section>
+
+  <!-- TOKEN REFERENCE -->
+  <section id="tokens">
+    <div class="sec-head"><span class="n">07</span><h3>Token reference</h3>
+      <span class="d">Copy the <b>:root</b> block at the top of this file. The essentials:</span></div>
+    <div class="tokens">
+      <div class="trow"><div class="k">--bg / --surface</div><div class="v"><span class="sw2" style="background:#faf9f5"></span>page &amp; card backgrounds</div></div>
+      <div class="trow"><div class="k">--ink / --ink-2 / --ink-3</div><div class="v"><span class="sw2" style="background:#0a0a0a"></span>primary / secondary / tertiary text</div></div>
+      <div class="trow"><div class="k">--accent / --accent-deep</div><div class="v"><span class="sw2" style="background:#ff5c2c"></span>brand action · press state (swap to re-brand)</div></div>
+      <div class="trow"><div class="k">--accent-soft</div><div class="v"><span class="sw2" style="background:rgba(255,92,44,0.12)"></span>12% tint — icon chips, selected rows</div></div>
+      <div class="trow"><div class="k">--hairline / --hairline-2</div><div class="v">translucent borders &amp; dividers</div></div>
+      <div class="trow"><div class="k">--success / --warning / --danger / --info</div><div class="v">semantic status colors</div></div>
+      <div class="trow"><div class="k">--font-sans / --font-mono</div><div class="v">Manrope · JetBrains Mono</div></div>
+      <div class="trow"><div class="k">--r-sm … --r-xl · --r-pill</div><div class="v">6 · 10 · 14 · 20 · 9999</div></div>
+      <div class="trow"><div class="k">--shadow-card · --glass-*</div><div class="v">elevation &amp; the liquid-glass recipe</div></div>
+    </div>
+  </section>
+
+  <div class="foot">Design System reference · light + dark · self-contained. Tap <b>Dark</b> to preview theming. Built from the Fax app's visual language — reuse it for any product.</div>
+</main>
+
+<script>
+  (function () {
+    var KEY = 'ds-ref-theme';
+    var btn = document.getElementById('themeBtn');
+    var lbl = document.getElementById('themeLbl');
+    var ico = document.getElementById('themeIco');
+    var sun = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/>';
+    var moon = '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>';
+    function apply(dark) {
+      document.body.classList.toggle('dark', dark);
+      lbl.textContent = dark ? 'Light' : 'Dark';
+      ico.innerHTML = dark ? sun : moon;
+      try { localStorage.setItem(KEY, dark ? '1' : '0'); } catch (e) {}
+    }
+    var saved = '0';
+    try { saved = localStorage.getItem(KEY) || '0'; } catch (e) {}
+    apply(saved === '1');
+    btn.addEventListener('click', function () { apply(!document.body.classList.contains('dark')); });
+  })();
+</script>
+</body>
+</html>
